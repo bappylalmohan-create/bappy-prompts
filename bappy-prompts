@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>🕊️ BAPPY PROMPTS</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#080808,#171717);
+    color:white;
+    min-height:100vh;
+}
+
+header{
+    text-align:center;
+    padding:30px 15px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+header h1{
+    font-size:30px;
+    margin-bottom:8px;
+}
+
+header p{
+    color:#aaa;
+}
+
+.container{
+    max-width:800px;
+    margin:auto;
+    padding:20px;
+}
+
+.search{
+    width:100%;
+    padding:15px;
+    border:none;
+    outline:none;
+    border-radius:15px;
+    background:#222;
+    color:white;
+    font-size:16px;
+    margin-bottom:20px;
+}
+
+.categories{
+    display:flex;
+    gap:10px;
+    overflow-x:auto;
+    margin-bottom:20px;
+}
+
+.categories button{
+    white-space:nowrap;
+    border:none;
+    padding:10px 16px;
+    border-radius:20px;
+    background:#292929;
+    color:white;
+    cursor:pointer;
+}
+
+.categories button:hover{
+    background:#555;
+}
+
+.card{
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:18px;
+    padding:18px;
+    margin-bottom:18px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.3);
+}
+
+.card h2{
+    font-size:20px;
+    margin-bottom:12px;
+}
+
+.prompt{
+    background:#111;
+    padding:15px;
+    border-radius:12px;
+    color:#ddd;
+    line-height:1.6;
+    margin-bottom:12px;
+}
+
+.copy{
+    width:100%;
+    padding:13px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(90deg,#00c853,#00a844);
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.copy:hover{
+    opacity:.9;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    color:#777;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🕊️ BAPPY PROMPTS 📸</h1>
+    <p>AI Prompt Collection</p>
+</header>
+
+<div class="container">
+
+<input
+    type="text"
+    class="search"
+    id="search"
+    placeholder="🔍 Prompt খুঁজুন..."
+    onkeyup="searchPrompt()"
+>
+
+<div class="categories">
+    <button onclick="filterCategory('all')">সব</button>
+    <button onclick="filterCategory('photo')">📸 Photo</button>
+    <button onclick="filterCategory('cinematic')">🎬 Cinematic</button>
+    <button onclick="filterCategory('name')">✨ Name</button>
+    <button onclick="filterCategory('caption')">✍️ Caption</button>
+</div>
+
+
+<div class="card" data-category="photo">
+
+<h2>📸 HD Photo Prompt</h2>
+
+<div class="prompt" id="prompt1">
+Create an ultra realistic HD portrait, natural skin texture, detailed face, cinematic lighting, sharp focus, realistic colors, professional photography, high detail, 4K quality.
+</div>
+
+<button class="copy" onclick="copyPrompt('prompt1',this)">
+📋 Copy Prompt
+</button>
+
+</div>
+
+
+<div class="card" data-category="cinematic">
+
+<h2>🎬 Cinematic Photo</h2>
+
+<div class="prompt" id="prompt2">
+Create a cinematic portrait with dramatic lighting, soft shadows, realistic skin tones, beautiful background blur, cinematic color grading, HDR, ultra realistic details, professional camera look, 4K.
+</div>
+
+<button class="copy" onclick="copyPrompt('prompt2',this)">
+📋 Copy Prompt
+</button>
+
+</div>
+
+
+<div class="card" data-category="name">
+
+<h2>✨ Luxury Name Design</h2>
+
+<div class="prompt" id="prompt3">
+Create a luxury editorial name collage. Use bold clean typography, photo-filled letters, black luxury background, golden and deep orange glowing outline, cinematic spotlight, premium glossy finish, ultra realistic, high detail.
+</div>
+
+<button class="copy" onclick="copyPrompt('prompt3',this)">
+📋 Copy Prompt
+</button>
+
+</div>
+
+
+<div class="card" data-category="caption">
+
+<h2>✍️ বাংলা Caption Prompt</h2>
+
+<div class="prompt" id="prompt4">
+গ্রামের সৌন্দর্য, মাটির গন্ধ, নদী, সবুজ প্রকৃতি এবং শৈশবের স্মৃতি নিয়ে একটি আবেগপূর্ণ ও সিনেমাটিক বাংলা ক্যাপশন লিখুন।
+</div>
+
+<button class="copy" onclick="copyPrompt('prompt4',this)">
+📋 Copy Prompt
+</button>
+
+</div>
+
+</div>
+
+
+<footer>
+    🕊️ BAPPY PROMPTS © 2026
+</footer>
+
+
+<script>
+
+function copyPrompt(id,button){
+
+    let text=document.getElementById(id).innerText;
+
+    navigator.clipboard.writeText(text);
+
+    let oldText=button.innerText;
+
+    button.innerText="✅ Copied!";
+
+    setTimeout(function(){
+        button.innerText=oldText;
+    },1500);
+}
+
+
+function searchPrompt(){
+
+    let input=document.getElementById("search").value.toLowerCase();
+
+    let cards=document.querySelectorAll(".card");
+
+    cards.forEach(function(card){
+
+        let text=card.innerText.toLowerCase();
+
+        if(text.includes(input)){
+            card.style.display="block";
+        }else{
+            card.style.display="none";
+        }
+
+    });
+}
+
+
+function filterCategory(category){
+
+    let cards=document.querySelectorAll(".card");
+
+    cards.forEach(function(card){
+
+        if(category==="all"){
+            card.style.display="block";
+        }
+        else if(card.dataset.category===category){
+            card.style.display="block";
+        }
+        else{
+            card.style.display="none";
+        }
+
+    });
+}
+
+</script>
+
+</body>
+</html>
